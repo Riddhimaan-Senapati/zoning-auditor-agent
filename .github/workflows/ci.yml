@@ -21,11 +21,9 @@ jobs:
         working-directory: report
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: report/package-lock.json
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run build
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run build
